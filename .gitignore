@@ -1,0 +1,85 @@
+# --- Secrets & local env ---
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# --- Runtime data (Compose bind-mount ./data → /app/data) ---
+/data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# --- Python (backend) ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+*.cover
+.cache/
+
+# --- Frontend (Vite / Node) ---
+frontend/node_modules
+frontend/dist/
+frontend/.vite/
+frontend/*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.pnpm-store/
+
+# --- IDE & editors ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# --- Logs & temp ---
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+
+# --- Dev container (local only; not part of the repo) ---
+.dev/
+.qdrant-initialized
+
+# --- Local tooling ---
+.playwright-mcp/
+.playwright/
+playwright-report/
+test-results/
+coverage/
+.turbo/
+.parcel-cache/

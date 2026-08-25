@@ -1,0 +1,26 @@
+// Developed by biubushy in 2026-08. https://github.com/biubushy/rebiu
+export default {
+  banner: "Demo mode: browse and preview work; writes and retrieval are not applied",
+  panelTitle: "Demo mode",
+  panelHint:
+    "When enabled, the site runs in demo mode: light writes show success in the UI only; delete, search, and external APIs are blocked.",
+  switchLabel: "Enable demo mode",
+  changePassword: "Change demo password",
+  changePasswordTitle: "Change demo password",
+  currentPassword: "Demo password",
+  newPassword: "New demo password",
+  confirmPassword: "Confirm new demo password",
+  enableTitle: "Enable demo mode",
+  disableTitle: "Disable demo mode",
+  enableDescription: "Enter the demo password to enable demo mode.",
+  disableDescription: "Enter the demo password to disable demo mode and restore normal writes.",
+  enabledToast: "Demo mode enabled",
+  disabledToast: "Demo mode disabled",
+  passwordUpdated: "Demo password updated",
+  wrongPassword: "Incorrect demo password",
+  currentPasswordRequired: "Current demo password is required",
+  passwordTooShort: "New password must be at least 6 characters",
+  passwordMismatch: "New passwords do not match",
+  blocked: "This action is not available in demo mode",
+  actionDisabled: "Unavailable in demo mode",
+} as const;

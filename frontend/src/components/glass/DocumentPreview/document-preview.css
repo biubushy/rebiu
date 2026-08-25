@@ -1,0 +1,162 @@
+/* Developed by biubushy in 2026-07. https://github.com/biubushy/rebiu */
+/* 原文预览 embed：固定视窗高度 + PDF 分页占位，配合 IO 懒渲染与 scroll 拖拽。 */
+
+.rebiu-embed-preview-shell {
+  position: relative;
+  min-height: 420px;
+  height: min(70vh, 720px);
+}
+
+/* HTML 沙箱：外层滚动 + iframe 随文档撑高，避免固定视窗裁切长页与内嵌图。 */
+.rebiu-html-preview-shell {
+  position: relative;
+  min-height: 420px;
+  max-height: min(70vh, 720px);
+  overflow: auto !important;
+  background: #fff;
+}
+
+.rebiu-html-preview-shell .rebiu-html-preview-frame {
+  width: 100%;
+  min-height: min(100%, 420px);
+}
+
+.rebiu-html-preview-shell iframe {
+  display: block;
+  width: 100%;
+  background: #fff;
+}
+
+.rebiu-embed-preview-shell .rebiu-original-preview-embed {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.rebiu-original-preview-embed .rfp-root {
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+}
+
+.rebiu-original-preview-embed .rfp-root > div {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* 固定视窗内滚动：避免容器随全文高度撑开导致无法 scroll / 拖拽。 */
+.rebiu-embed-preview-shell .rfp-pdf-container,
+.rebiu-embed-preview-shell .rfp-docx-container {
+  position: absolute !important;
+  inset: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow: auto !important;
+  cursor: grab;
+  box-sizing: border-box;
+}
+
+/* 默认 100%：内容区与 scrollport 同宽并居中，避免 inline 块贴左。 */
+.rebiu-embed-preview-shell .rfp-docx-container > .rfp-flex,
+.rebiu-embed-preview-shell .rebiu-embed-zoom-frame {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.rebiu-embed-preview-shell .rebiu-embed-zoom-frame > .rfp-flex {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.rebiu-embed-preview-shell .rfp-pdf-container > .rfp-flex {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.rebiu-embed-preview-shell .rfp-pdf-container.rebiu-embed-scroll-dragging,
+.rebiu-embed-preview-shell .rfp-docx-container.rebiu-embed-scroll-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* transform 缩放时由 JS 撑开 frame；解除 max-width 限制以便超过视窗宽度继续放大。 */
+.rebiu-embed-preview-shell .rfp-pdf-container > .rfp-flex {
+  max-width: none !important;
+}
+
+.rebiu-embed-preview-shell .pdf-pages {
+  max-width: none !important;
+}
+
+.rebiu-embed-preview-shell .rebiu-embed-zoom-frame {
+  max-width: none !important;
+  overflow: visible;
+}
+
+/* react-file-preview DOCX 的 hidden 镜像层仍占 scroll 高度，导致放大后拖不动全文档 */
+.rebiu-embed-preview-shell .rfp-docx-container > div:not(.rebiu-embed-zoom-frame):not(.rfp-flex) {
+  display: none !important;
+}
+
+.rebiu-embed-preview-shell .rfp-pdf-page-placeholder canvas {
+  max-width: none !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+/* 未渲染页预留 A4 比例占位，使滚动 + IO 能提前触发邻近页加载。 */
+.rebiu-original-preview-embed .rfp-pdf-page-placeholder {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  min-height: 420px;
+  max-width: none;
+  margin-inline: auto;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--glass-bg) 70%, transparent);
+  box-shadow: inset 0 0 0 1px var(--glass-border);
+}
+
+.rebiu-original-preview-embed .rfp-pdf-page-placeholder:not(:has(canvas))::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--glass-border) 35%, transparent) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: rebiu-preview-page-shimmer 1.4s ease-in-out infinite;
+}
+
+.rebiu-original-preview-embed .rfp-pdf-page-placeholder:not(:has(canvas))::after {
+  content: "页面加载中…";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+@keyframes rebiu-preview-page-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

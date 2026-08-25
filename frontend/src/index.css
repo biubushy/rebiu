@@ -1,0 +1,406 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant light (&:is(.light *));
+
+.dark {
+  --bg-base: #0a0a0a;
+  --bg-elevated: #121212;
+  --glass-bg: hsla(0, 0%, 100%, 0.08);
+  --glass-bg-hover: hsla(0, 0%, 100%, 0.12);
+  --glass-border: hsla(0, 0%, 100%, 0.18);
+  --glass-inset: hsla(0, 0%, 100%, 0.3);
+  --text-primary: #fafafa;
+  --text-muted: #a3a3a3;
+  --text-subtle: #737373;
+  --status-ok: #22c55e;
+  --status-warn: #eab308;
+  --status-error: #ef4444;
+  --danger-glow: rgba(239, 68, 68, 0.55);
+  --bg-spot-strong: hsla(0, 0%, 100%, 0.06);
+  --bg-spot-soft: hsla(0, 0%, 100%, 0.03);
+  --noise-opacity: 0.035;
+  --modal-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.75);
+  --tooltip-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  --doc-graphic-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  --doc-graphic-shadow-hover: 0 12px 22px rgba(0, 0, 0, 0.45);
+  --doc-graphic-inset: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --doc-graphic-inset-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --scrollbar-track: hsl(0, 0%, 16%);
+  --scrollbar-thumb: hsl(0, 0%, 42%);
+  --scrollbar-thumb-hover: hsl(0, 0%, 58%);
+  --scrollbar-corner: hsl(0, 0%, 16%);
+  --theme-transition-scrim: hsla(0, 0%, 0%, 0.35);
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+.light {
+  --bg-base: #f5f5f5;
+  --bg-elevated: #ffffff;
+  --glass-bg: hsla(0, 0%, 0%, 0.05);
+  --glass-bg-hover: hsla(0, 0%, 0%, 0.08);
+  --glass-border: hsla(0, 0%, 0%, 0.12);
+  --glass-inset: hsla(0, 0%, 0%, 0.22);
+  --text-primary: #0a0a0a;
+  --text-muted: #525252;
+  --text-subtle: #737373;
+  --status-ok: #16a34a;
+  --status-warn: #ca8a04;
+  --status-error: #dc2626;
+  --danger-glow: rgba(220, 38, 38, 0.45);
+  --bg-spot-strong: hsla(0, 0%, 0%, 0.04);
+  --bg-spot-soft: hsla(0, 0%, 0%, 0.025);
+  --noise-opacity: 0.05;
+  --modal-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.18);
+  --tooltip-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.14);
+  --doc-graphic-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+  --doc-graphic-shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.16);
+  --doc-graphic-inset: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --doc-graphic-inset-hover: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --scrollbar-track: hsl(0, 0%, 88%);
+  --scrollbar-thumb: hsl(0, 0%, 52%);
+  --scrollbar-thumb-hover: hsl(0, 0%, 38%);
+  --scrollbar-corner: hsl(0, 0%, 88%);
+  --theme-transition-scrim: hsla(0, 0%, 100%, 0.55);
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+}
+
+html {
+  color-scheme: dark light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+html.theme-transition-colors,
+html.theme-transition-colors * {
+  transition:
+    background-color 0.35s ease,
+    color 0.25s ease,
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+.rebiu-theme-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  background: var(--theme-transition-scrim);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 浏览网格文档图形（与 Folder 100×80 @0.85 对齐） */
+.kb-document-graphic {
+  border-radius: 10px;
+  box-shadow: var(--doc-graphic-shadow), var(--doc-graphic-inset);
+  transition:
+    transform 0.22s ease-out,
+    box-shadow 0.22s ease-out,
+    filter 0.22s ease-out;
+}
+
+.kb-document-graphic--interactive {
+  will-change: transform;
+}
+
+.group:hover .kb-document-graphic--interactive {
+  transform: translateY(-8px) rotate(-1deg);
+  box-shadow: var(--doc-graphic-shadow-hover), var(--doc-graphic-inset-hover);
+  filter: brightness(1.05);
+}
+
+.group:hover .kb-document-graphic-fold {
+  transform: translate(1px, -1px);
+  transition: transform 0.22s ease-out;
+}
+
+.glass-tooltip-panel {
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--text-primary) 6%, transparent),
+    var(--tooltip-shadow);
+}
+
+.glass-tooltip-arrow {
+  background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+  border: 1px solid var(--glass-border);
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+@theme inline {
+  --font-heading: ui-sans-serif, system-ui, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  html.dark,
+  html.light {
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  html * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  html ::-webkit-scrollbar,
+  html *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  html ::-webkit-scrollbar-track,
+  html *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: 999px;
+  }
+
+  html ::-webkit-scrollbar-thumb,
+  html *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 999px;
+    border: 2px solid var(--scrollbar-track);
+    min-height: 40px;
+    min-width: 40px;
+  }
+
+  html ::-webkit-scrollbar-thumb:hover,
+  html *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+
+  html ::-webkit-scrollbar-corner,
+  html *::-webkit-scrollbar-corner {
+    background: var(--scrollbar-corner);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+
+  /* 可点击控件统一手型 */
+  button:not(:disabled),
+  a[href],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="switch"]:not(:disabled):not([aria-disabled="true"]),
+  [role="checkbox"]:not([aria-disabled="true"]),
+  [role="option"],
+  [role="menuitem"],
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="button"][aria-disabled="true"],
+  [role="switch"]:disabled,
+  [role="switch"][aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+/* 预览/嵌套 scrollport：略高于 base 层，覆盖三方库默认滚动条 */
+.rebiu-scrollbar,
+.rebiu-embed-preview-shell .rfp-pdf-container,
+.rebiu-embed-preview-shell .rfp-docx-container,
+.rebiu-embed-preview-shell .rfp-root .rfp-overflow-auto,
+.rebiu-embed-preview-shell .rfp-root [class*="overflow-auto"] {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+.rebiu-scrollbar::-webkit-scrollbar,
+.rebiu-embed-preview-shell .rfp-pdf-container::-webkit-scrollbar,
+.rebiu-embed-preview-shell .rfp-docx-container::-webkit-scrollbar,
+.rebiu-embed-preview-shell .rfp-root .rfp-overflow-auto::-webkit-scrollbar,
+.rebiu-embed-preview-shell .rfp-root [class*="overflow-auto"]::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.rebiu-scrollbar::-webkit-scrollbar-track,
+.rebiu-embed-preview-shell .rfp-pdf-container::-webkit-scrollbar-track,
+.rebiu-embed-preview-shell .rfp-docx-container::-webkit-scrollbar-track,
+.rebiu-embed-preview-shell .rfp-root .rfp-overflow-auto::-webkit-scrollbar-track,
+.rebiu-embed-preview-shell .rfp-root [class*="overflow-auto"]::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+.rebiu-scrollbar::-webkit-scrollbar-thumb,
+.rebiu-embed-preview-shell .rfp-pdf-container::-webkit-scrollbar-thumb,
+.rebiu-embed-preview-shell .rfp-docx-container::-webkit-scrollbar-thumb,
+.rebiu-embed-preview-shell .rfp-root .rfp-overflow-auto::-webkit-scrollbar-thumb,
+.rebiu-embed-preview-shell .rfp-root [class*="overflow-auto"]::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 999px;
+  border: 2px solid var(--scrollbar-track);
+}
+
+.rebiu-scrollbar::-webkit-scrollbar-thumb:hover,
+.rebiu-embed-preview-shell .rfp-pdf-container::-webkit-scrollbar-thumb:hover,
+.rebiu-embed-preview-shell .rfp-docx-container::-webkit-scrollbar-thumb:hover,
+.rebiu-embed-preview-shell .rfp-root .rfp-overflow-auto::-webkit-scrollbar-thumb:hover,
+.rebiu-embed-preview-shell .rfp-root [class*="overflow-auto"]::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+.rebiu-scrollbar::-webkit-scrollbar-corner,
+.rebiu-embed-preview-shell .rfp-pdf-container::-webkit-scrollbar-corner,
+.rebiu-embed-preview-shell .rfp-docx-container::-webkit-scrollbar-corner {
+  background: var(--scrollbar-corner);
+}

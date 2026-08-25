@@ -1,0 +1,134 @@
+# Developed by biubushy in 2026-07. https://github.com/biubushy/rebiu
+#
+# Deploy Kit：知识召回服务生产/预发 Compose 栈。
+# 自仓库根目录执行：docker compose -f deploy/compose.yml --env-file deploy/.env up -d
+# 仅 gateway 向宿主机发布端口（GATEWAY_PORT → 容器 80）。
+# 项目名固定为 rebiu（容器 rebiu-api-1、卷 rebiu_redis_data 等）
+
+name: rebiu
+
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.5
+    restart: unless-stopped
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  gotenberg:
+    image: gotenberg/gotenberg:8
+    restart: unless-stopped
+    command:
+      - "gotenberg"
+      - "--api-timeout=120s"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:3000/health || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/dockerfiles/api.Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      GOTENBERG_URL: ${GOTENBERG_URL:-http://gotenberg:3000}
+      MCP_INTERNAL_URL: ${MCP_INTERNAL_URL:-http://mcp:8081/mcp}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    expose:
+      - "8080"
+    volumes:
+      - ../data:/app/data
+    depends_on:
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      gotenberg:
+        condition: service_healthy
+        required: false
+
+  worker:
+    build:
+      context: ..
+      dockerfile: deploy/dockerfiles/worker.Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      GOTENBERG_URL: ${GOTENBERG_URL:-http://gotenberg:3000}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ../data:/app/data
+    depends_on:
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+
+  mcp:
+    build:
+      context: ..
+      dockerfile: deploy/dockerfiles/mcp.Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      REBIU_API_INTERNAL_URL: ${REBIU_API_INTERNAL_URL:-http://api:8080}
+      MCP_HOST: ${MCP_HOST:-0.0.0.0}
+      MCP_PORT: "8081"
+      MCP_PUBLIC_BASE_URL: ${MCP_PUBLIC_BASE_URL:-}
+    volumes:
+      - ../data:/app/data
+    expose:
+      - "8081"
+    depends_on:
+      redis:
+        condition: service_healthy
+      api:
+        condition: service_started
+
+  gateway:
+    build:
+      context: ..
+      dockerfile: deploy/dockerfiles/gateway.Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${GATEWAY_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_started
+      mcp:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  redis_data:
+  qdrant_data:

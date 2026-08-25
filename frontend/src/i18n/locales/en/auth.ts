@@ -1,0 +1,21 @@
+// Developed by biubushy in 2026-08. https://github.com/biubushy/rebiu
+export default {
+  loginFailed: "Sign-in failed. Check username and password.",
+  login: "Sign in",
+  logoutTitle: "Log out",
+  logoutDescription: "Leave this admin session? Unsaved changes on open pages will be lost.",
+  changeAccount: "Change account",
+  changeAccountTitle: "Change admin account",
+  changeAccountCurrentPassword: "Current password",
+  changeAccountNewPassword: "New password",
+  changeAccountConfirmPassword: "Confirm new password",
+  changeAccountNewPasswordHint: "Leave blank to keep the current password",
+  changeAccountSuccess: "Account updated",
+  changeAccountWrongPassword: "Current password is incorrect",
+  changeAccountUsernameTaken: "That username is already taken",
+  changeAccountUsernameRequired: "Username is required",
+  changeAccountCurrentPasswordRequired: "Enter your current password to confirm",
+  changeAccountNothingToUpdate: "Change the username or enter a new password",
+  changeAccountPasswordTooShort: "New password must be at least 6 characters",
+  changeAccountPasswordMismatch: "New passwords do not match",
+} as const;

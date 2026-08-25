@@ -1,0 +1,21 @@
+// Developed by biubushy in 2026-08. https://github.com/biubushy/rebiu
+export default {
+  loginFailed: "登录失败，请检查用户名和密码",
+  login: "登录",
+  logoutTitle: "退出登录",
+  logoutDescription: "确定退出当前管理会话？未保存的页面更改将丢失。",
+  changeAccount: "更改账户",
+  changeAccountTitle: "更改管理账户",
+  changeAccountCurrentPassword: "当前密码",
+  changeAccountNewPassword: "新密码",
+  changeAccountConfirmPassword: "确认新密码",
+  changeAccountNewPasswordHint: "留空表示不修改密码",
+  changeAccountSuccess: "账户信息已更新",
+  changeAccountWrongPassword: "当前密码不正确",
+  changeAccountUsernameTaken: "该用户名已被占用",
+  changeAccountUsernameRequired: "请输入用户名",
+  changeAccountCurrentPasswordRequired: "请输入当前密码以确认身份",
+  changeAccountNothingToUpdate: "请修改用户名或填写新密码",
+  changeAccountPasswordTooShort: "新密码至少 6 位",
+  changeAccountPasswordMismatch: "两次输入的新密码不一致",
+} as const;

@@ -1,0 +1,18 @@
+# Developed by biubushy in 2026-07. https://github.com/biubushy/rebiu
+#
+# Docker build context 忽略项；build context 为仓库根目录。
+
+.git
+.dev
+.cursor
+.specify
+data
+.env
+.env.*
+!.env.example
+deploy/.env
+backend/.venv
+.venv
+node_modules
+frontend/dist
+frontend/node_modules
